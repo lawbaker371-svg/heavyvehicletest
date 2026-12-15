@@ -264,7 +264,6 @@ $('go').onclick=()=>{st=null;start(Q.filter(q=>picked.has(q.s)).map(q=>q.c),1)};
 $('opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;mark(+b.dataset.k,true)};
 $('quit').onclick=()=>{clearTimeout(timer);if(st&&st.answered!=null){st.i++;st.answered=null;save()}renderResume();show('home')};
 $('sheetbtn').onclick=sheet;
-const HARD='LR032 SL011 LG062 LR025 LG055 FD048 ICAC1 BI001 CG044 CG029 LG060 LG026 LR012 SI045 LG001 BI002 LG025 AD021 LR024 LD011 LG054 LR011 LG045 FD049 CG113 LR016 LG024 FD024 LR013 LG042 FD046 FD044 PD004 LG002 CG093 LG052 CG100 LR002 LR018 LR010'.split(' ');
 $('copy').onclick=async()=>{const t=$('code');t.value=makeCode();try{await navigator.clipboard.writeText(t.value);$('codemsg').textContent='Save code copied. Paste it somewhere safe, like a note.'}catch(e){t.focus();t.select();$('codemsg').textContent='Could not copy automatically. The code is selected, so long-press it and choose Copy.'}};
 $('restore').onclick=()=>{try{readCode($('paste').value);$('paste').value='';renderResume();$('codemsg').textContent=`Restored. ${missed.size} wrong question${missed.size===1?'':'s'} on your list${st?', and your quiz is ready to continue':''}.`;scrollTo(0,0)}catch(e){$('codemsg').textContent='That code did not work. Check you copied all of it, starting with HR1-.'}};
 $('sheetback').onclick=()=>show('home');
@@ -275,7 +274,7 @@ document.addEventListener('keydown',e=>{
 });
 
 Promise.resolve(window.QDATA).then(d=>{
-  Q=d;Q.forEach((q,i)=>{byCode[q.c]=q;idx[q.c]=i});missed=loadMissed();{const e=loadEver();ever=e||new Set([...HARD.filter(c=>byCode[c]),...missed]);if(!e)saveMissed()}
+  Q=d;Q.forEach((q,i)=>{byCode[q.c]=q;idx[q.c]=i});missed=loadMissed();{const e=loadEver();ever=e||new Set(missed);if(!e)saveMissed()}
   sections=[...new Set(Q.map(q=>q.s))];picked=new Set(sections);
   $('sub').hidden=true;
   st=load();if(st&&!(st.order||[]).every(c=>byCode[c]))st=null;
